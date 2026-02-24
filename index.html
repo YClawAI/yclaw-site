@@ -40,52 +40,40 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --yc-orange: #FF6600;
             --yc-orange-light: #FF8533;
+            --black: #1A1A1A;
+            --gray-mid: #888;
+            --gray-bg: #F6F6F0;
+            --white: #FFFFFF;
         }
 
         html, body {
             height: 100%;
-            overflow: hidden;
         }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #0A0A0A;
-            color: #F0F0F0;
+            background: var(--white);
+            color: var(--black);
             -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* ─── Full-screen canvas background ─── */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        /* ─── Top bar ─── */
+        /* ─── Top bar — solid YC orange ─── */
         .topbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 10;
-            background: rgba(10, 10, 10, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: var(--yc-orange);
             padding: 0.6rem 2rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 102, 0, 0.15);
+            flex-shrink: 0;
         }
 
         .topbar-brand {
@@ -98,7 +86,7 @@
             width: 28px;
             height: 28px;
             border-radius: 4px;
-            border: 2px solid rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
         }
 
         .topbar-name {
@@ -109,21 +97,61 @@
         }
 
         .topbar-tagline {
-            color: rgba(255,255,255,0.5);
+            color: rgba(255,255,255,0.85);
             font-size: 0.8rem;
             font-weight: 400;
         }
 
-        /* ─── Centered content ─── */
-        .landing {
+        /* ─── Hero — dark with lobster bg + animated network ─── */
+        .hero {
             position: relative;
-            z-index: 2;
+            flex: 1;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100%;
             text-align: center;
+            background: #0A0A0A;
+            overflow: hidden;
+        }
+
+        /* Lobster/fog background image */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('assets/hero-fog.png') center center / cover no-repeat;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at center, transparent 0%, #0A0A0A 75%),
+                linear-gradient(to bottom, transparent 50%, #0A0A0A 100%);
+        }
+
+        /* Animated canvas on top of bg image */
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
             padding: 2rem;
         }
 
@@ -134,126 +162,50 @@
             filter: drop-shadow(0 0 30px rgba(255, 102, 0, 0.3));
         }
 
-        .landing h1 {
+        .hero h1 {
             font-family: 'Source Serif 4', Georgia, serif;
             font-size: clamp(2.2rem, 5.5vw, 3.2rem);
             font-weight: 700;
             line-height: 1.15;
             margin-bottom: 1.5rem;
-            max-width: 680px;
+            color: #F0F0F0;
         }
 
-        .landing h1 em {
+        .hero h1 em {
             font-style: normal;
             color: var(--yc-orange);
         }
 
         .hero-sub {
             font-size: 1.15rem;
-            color: rgba(255,255,255,0.5);
+            color: #AAA;
             line-height: 1.6;
-            margin-bottom: 2.5rem;
             max-width: 500px;
+            margin: 0 auto;
         }
 
-        /* ─── Email form ─── */
-        .form-container {
-            max-width: 440px;
-            width: 100%;
-            margin-bottom: 1.5rem;
+        /* ─── Footer — YC style ─── */
+        .footer {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gray-mid);
+            border-top: 1px solid #E8E8E8;
+            background: var(--gray-bg);
+            flex-shrink: 0;
         }
 
-        .email-form {
-            display: flex;
-            gap: 0;
-        }
-
-        .email-input {
-            flex: 1;
-            padding: 0.85rem 1.2rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            border: 1px solid rgba(255,255,255,0.15);
-            border-right: none;
-            border-radius: 6px 0 0 6px;
-            outline: none;
-            transition: border-color 0.2s;
-            background: rgba(255,255,255,0.06);
-            color: #F0F0F0;
-        }
-
-        .email-input:focus {
-            border-color: var(--yc-orange);
-        }
-
-        .email-input::placeholder {
-            color: #555;
-        }
-
-        .submit-btn {
-            padding: 0.85rem 1.8rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            background: var(--yc-orange);
-            color: white;
-            border: 1px solid var(--yc-orange);
-            border-radius: 0 6px 6px 0;
-            cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .submit-btn:hover {
-            background: var(--yc-orange-light);
-            border-color: var(--yc-orange-light);
-            box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
-        }
-
-        .success-msg {
-            display: none;
-            font-size: 0.95rem;
-            color: var(--yc-orange);
-            font-weight: 600;
-            padding: 0.85rem;
-        }
-
-        .powered-by {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.3);
-        }
-
-        .powered-by a {
+        .footer a {
             color: var(--yc-orange);
             text-decoration: none;
-            opacity: 0.7;
-            transition: opacity 0.2s;
         }
 
-        .powered-by a:hover {
-            opacity: 1;
+        .footer a:hover {
+            text-decoration: underline;
         }
 
         /* ─── Responsive ─── */
         @media (max-width: 640px) {
-            .email-form {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            .email-input {
-                border-right: 1px solid rgba(255,255,255,0.15);
-                border-radius: 6px;
-            }
-
-            .email-input:focus {
-                border-right-color: var(--yc-orange);
-            }
-
-            .submit-btn {
-                border-radius: 6px;
-            }
-
             .topbar-tagline {
                 display: none;
             }
@@ -262,9 +214,7 @@
 </head>
 <body>
 
-    <canvas id="bg-canvas"></canvas>
-
-    <!-- Top bar -->
+    <!-- Top bar — solid YC orange -->
     <div class="topbar">
         <div class="topbar-brand">
             <img src="assets/logo.png" alt="YClaw" class="topbar-logo">
@@ -273,34 +223,39 @@
         <span class="topbar-tagline">Open source harness for AI agent orgs</span>
     </div>
 
-    <!-- Landing -->
-    <main class="landing">
-        <span class="hero-lobster">🦞</span>
-        <h1>Y Combinator built the playbook for startups. <em>We're building it for agent orgs.</em></h1>
-        <p class="hero-sub">The open source harness for AI agents to run a business.</p>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <canvas id="bg-canvas"></canvas>
+        <div class="hero-content">
+            <span class="hero-lobster">🦞</span>
+            <h1>Y Combinator built the playbook for startups. <em>We're building it for agent orgs.</em></h1>
+            <p class="hero-sub">The open source harness for AI agents to run a business.</p>
+        </div>
+    </section>
 
-        <p class="powered-by">Powered by <a href="https://openclaw.ai" target="_blank">OpenClaw</a> · By <a href="https://x.com/TroyMurs" target="_blank">@TroyMurs</a> · <a href="https://github.com/DannyDesert" target="_blank">GitHub</a></p>
-    </main>
+    <!-- Footer — YC style -->
+    <footer class="footer">
+        <p>Powered by <a href="https://openclaw.ai" target="_blank">OpenClaw</a> · By <a href="https://x.com/TroyMurs" target="_blank">@TroyMurs</a> · <a href="https://github.com/DannyDesert" target="_blank">GitHub</a></p>
+    </footer>
 
     <script>
-    // ─── Animated background: neural network / agent coordination viz ───
+    // ─── Animated neural network overlay ───
     (function() {
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
-        let w, h, nodes, mouse;
+        let w, h, nodes;
         const ORANGE = [255, 102, 0];
 
         function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            w = canvas.width = rect.width;
+            h = canvas.height = rect.height;
         }
-
-        mouse = { x: w / 2, y: h / 2 };
 
         class Node {
             constructor() {
                 this.reset();
-                this.y = Math.random() * h;
             }
             reset() {
                 this.x = Math.random() * w;
@@ -310,22 +265,17 @@
                 this.radius = Math.random() * 2 + 1;
                 this.pulse = Math.random() * Math.PI * 2;
                 this.pulseSpeed = 0.01 + Math.random() * 0.02;
-                // Some nodes are "agents" (orange), most are network nodes (white)
                 this.isAgent = Math.random() < 0.12;
                 this.signalTimer = 0;
-                this.signalTarget = null;
             }
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
                 this.pulse += this.pulseSpeed;
-
                 if (this.x < -50) this.x = w + 50;
                 if (this.x > w + 50) this.x = -50;
                 if (this.y < -50) this.y = h + 50;
                 if (this.y > h + 50) this.y = -50;
-
-                // Occasional signal bursts from agent nodes
                 if (this.isAgent && this.signalTimer <= 0 && Math.random() < 0.002) {
                     this.signalTimer = 60;
                 }
@@ -334,34 +284,27 @@
             draw() {
                 const glow = Math.sin(this.pulse) * 0.3 + 0.7;
                 const r = this.radius * (this.isAgent ? 1.5 : 1);
-
                 if (this.isAgent) {
-                    // Orange glow for agent nodes
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, r * 4, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${ORANGE[0]}, ${ORANGE[1]}, ${ORANGE[2]}, ${0.06 * glow})`;
+                    ctx.fillStyle = `rgba(${ORANGE[0]},${ORANGE[1]},${ORANGE[2]},${0.06 * glow})`;
                     ctx.fill();
-
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${ORANGE[0]}, ${ORANGE[1]}, ${ORANGE[2]}, ${0.9 * glow})`;
+                    ctx.fillStyle = `rgba(${ORANGE[0]},${ORANGE[1]},${ORANGE[2]},${0.9 * glow})`;
                     ctx.fill();
-
-                    // Signal ring
                     if (this.signalTimer > 0) {
                         const progress = 1 - (this.signalTimer / 60);
-                        const ringRadius = r + progress * 80;
-                        const ringAlpha = (1 - progress) * 0.4;
                         ctx.beginPath();
-                        ctx.arc(this.x, this.y, ringRadius, 0, Math.PI * 2);
-                        ctx.strokeStyle = `rgba(${ORANGE[0]}, ${ORANGE[1]}, ${ORANGE[2]}, ${ringAlpha})`;
+                        ctx.arc(this.x, this.y, r + progress * 80, 0, Math.PI * 2);
+                        ctx.strokeStyle = `rgba(${ORANGE[0]},${ORANGE[1]},${ORANGE[2]},${(1 - progress) * 0.4})`;
                         ctx.lineWidth = 1.5;
                         ctx.stroke();
                     }
                 } else {
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 255, 255, ${0.25 * glow})`;
+                    ctx.fillStyle = `rgba(255,255,255,${0.25 * glow})`;
                     ctx.fill();
                 }
             }
@@ -371,9 +314,7 @@
             resize();
             const count = Math.min(Math.floor((w * h) / 8000), 150);
             nodes = [];
-            for (let i = 0; i < count; i++) {
-                nodes.push(new Node());
-            }
+            for (let i = 0; i < count; i++) nodes.push(new Node());
         }
 
         function drawConnections() {
@@ -386,18 +327,14 @@
                     if (dist < maxDist) {
                         const alpha = (1 - dist / maxDist) * 0.12;
                         const isAgentLink = nodes[i].isAgent || nodes[j].isAgent;
-                        if (isAgentLink) {
-                            ctx.strokeStyle = `rgba(${ORANGE[0]}, ${ORANGE[1]}, ${ORANGE[2]}, ${alpha * 2})`;
-                        } else {
-                            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
-                        }
+                        ctx.strokeStyle = isAgentLink
+                            ? `rgba(${ORANGE[0]},${ORANGE[1]},${ORANGE[2]},${alpha * 2})`
+                            : `rgba(255,255,255,${alpha})`;
                         ctx.lineWidth = isAgentLink ? 0.8 : 0.4;
                         ctx.beginPath();
                         ctx.moveTo(nodes[i].x, nodes[i].y);
                         ctx.lineTo(nodes[j].x, nodes[j].y);
                         ctx.stroke();
-
-                        // Data packets traveling along agent links
                         if (isAgentLink && alpha > 0.06) {
                             const sending = nodes[i].isAgent ? nodes[i] : nodes[j];
                             if (sending.signalTimer > 0) {
@@ -406,7 +343,7 @@
                                 const py = nodes[i].y + (nodes[j].y - nodes[i].y) * t;
                                 ctx.beginPath();
                                 ctx.arc(px, py, 1.5, 0, Math.PI * 2);
-                                ctx.fillStyle = `rgba(${ORANGE[0]}, ${ORANGE[1]}, ${ORANGE[2]}, ${alpha * 4})`;
+                                ctx.fillStyle = `rgba(${ORANGE[0]},${ORANGE[1]},${ORANGE[2]},${alpha * 4})`;
                                 ctx.fill();
                             }
                         }
@@ -417,26 +354,13 @@
 
         function animate() {
             ctx.clearRect(0, 0, w, h);
-
-            // Subtle radial gradient overlay
-            const grad = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, w * 0.7);
-            grad.addColorStop(0, 'rgba(255, 102, 0, 0.03)');
-            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, w, h);
-
             drawConnections();
-            for (const node of nodes) {
-                node.update();
-                node.draw();
-            }
-
+            for (const node of nodes) { node.update(); node.draw(); }
             requestAnimationFrame(animate);
         }
 
         window.addEventListener('resize', () => {
             resize();
-            // Reinit nodes on significant resize
             const count = Math.min(Math.floor((w * h) / 8000), 150);
             while (nodes.length < count) nodes.push(new Node());
             while (nodes.length > count) nodes.pop();

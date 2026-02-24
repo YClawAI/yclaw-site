@@ -279,29 +279,10 @@
         <h1>The open source harness for <em>AI agents to run a business.</em></h1>
         <p class="hero-sub">Departments, workflows, coordination, and execution — all autonomous.</p>
 
-        <div class="form-container">
-            <form class="email-form" id="waitlist-form">
-                <input type="email" class="email-input" placeholder="your@email.com" required id="email-input">
-                <button type="submit" class="submit-btn">Get Early Access</button>
-            </form>
-            <p class="success-msg" id="success-msg">🦞 You're on the list. We'll be in touch.</p>
-        </div>
-
         <p class="powered-by">Powered by <a href="https://openclaw.ai" target="_blank">OpenClaw</a> · By <a href="https://x.com/TroyMurs" target="_blank">@TroyMurs</a></p>
     </main>
 
     <script>
-    // ─── Waitlist ───
-    document.getElementById('waitlist-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const email = document.getElementById('email-input').value;
-        let waitlist = JSON.parse(localStorage.getItem('yclaw-waitlist') || '[]');
-        waitlist.push({ email, timestamp: new Date().toISOString() });
-        localStorage.setItem('yclaw-waitlist', JSON.stringify(waitlist));
-        this.style.display = 'none';
-        document.getElementById('success-msg').style.display = 'block';
-    });
-
     // ─── Animated background: neural network / agent coordination viz ───
     (function() {
         const canvas = document.getElementById('bg-canvas');

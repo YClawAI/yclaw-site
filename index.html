@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YClaw — The open source harness for AI agents to run a business</title>
-    <meta name="description" content="YClaw is an open source harness that lets AI agents run a business. Departments, workflows, coordination — all autonomous. Built on OpenClaw.">
-    <meta property="og:title" content="YClaw — Open source harness for AI agent orgs">
-    <meta property="og:description" content="An open source harness that lets AI agents run a business. Departments, workflows, coordination — all autonomous. Built on OpenClaw.">
+    <title>YClaw — The open source framework for AI agents to run a business</title>
+    <meta name="description" content="YClaw is an open-source AI agent orchestration framework. Departments, workflows, coordination — all autonomous. Extracted from a production system running 12 agents for over a year.">
+    <meta property="og:title" content="YClaw — Open source framework for AI agent orgs">
+    <meta property="og:description" content="An open-source framework that lets AI agents run a business. Departments, workflows, coordination — all autonomous. Built on OpenClaw.">
     <meta property="og:image" content="https://yclaw.ai/assets/og-image.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="YClaw">
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="en_US">
     <meta name="twitter:site" content="@YClaw_ai">
     <meta name="twitter:creator" content="@TroyMurs">
-    <meta name="twitter:title" content="YClaw — Open source harness for AI agent orgs">
-    <meta name="twitter:description" content="An open source harness that lets AI agents run a business. Departments, workflows, coordination — all autonomous. Built on OpenClaw.">
+    <meta name="twitter:title" content="YClaw — Open source framework for AI agent orgs">
+    <meta name="twitter:description" content="An open-source framework that lets AI agents run a business. Departments, workflows, coordination — all autonomous. Built on OpenClaw.">
     <meta name="twitter:image" content="https://yclaw.ai/assets/og-image.png">
-    <meta name="keywords" content="AI agents, autonomous agents, AI organization, OpenClaw, agent framework, AI COO, open source, agent harness, AI business automation">
+    <meta name="keywords" content="AI agents, autonomous agents, AI organization, OpenClaw, agent framework, AI orchestration, open source, agent harness, AI business automation, multi-agent">
     <meta name="author" content="Troy Murray">
     <script type="application/ld+json">
     {
@@ -29,7 +29,7 @@
         "@type": "WebSite",
         "name": "YClaw",
         "url": "https://yclaw.ai",
-        "description": "An open source harness that lets AI agents run a business. Built on OpenClaw.",
+        "description": "An open-source AI agent orchestration framework that lets AI agents run a business. Built on OpenClaw.",
         "author": {
             "@type": "Person",
             "name": "Troy Murray",
@@ -46,24 +46,28 @@
         :root {
             --yc-orange: #FF6600;
             --yc-orange-light: #FF8533;
-            --black: #1A1A1A;
+            --yc-orange-dim: rgba(255, 102, 0, 0.15);
+            --black: #0A0A0A;
+            --black-card: #141414;
+            --black-card-border: #222;
             --gray-mid: #888;
+            --gray-light: #AAA;
             --gray-bg: #F6F6F0;
             --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-muted: #555;
         }
 
-        html, body {
-            height: 100%;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--white);
-            color: var(--black);
+            color: var(--text-dark);
             -webkit-font-smoothing: antialiased;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            line-height: 1.6;
         }
 
         /* ─── Top bar — solid YC orange ─── */
@@ -73,7 +77,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .topbar-brand {
@@ -96,6 +102,24 @@
             letter-spacing: -0.01em;
         }
 
+        .topbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .topbar-nav a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .topbar-nav a:hover {
+            color: white;
+        }
+
         .topbar-tagline {
             color: rgba(255,255,255,0.85);
             font-size: 0.8rem;
@@ -105,22 +129,19 @@
         /* ─── Hero — dark with lobster bg + animated network ─── */
         .hero {
             position: relative;
-            flex: 1;
+            min-height: 90vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: #0A0A0A;
+            background: var(--black);
             overflow: hidden;
         }
 
-        /* Lobster/fog background image */
         .hero-bg {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background: url('assets/hero-fog.png') center center / cover no-repeat;
             opacity: 0.4;
             z-index: 0;
@@ -129,29 +150,24 @@
         .hero-bg::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background:
                 radial-gradient(ellipse at center, transparent 0%, #0A0A0A 75%),
                 linear-gradient(to bottom, transparent 50%, #0A0A0A 100%);
         }
 
-        /* Animated canvas on top of bg image */
         #bg-canvas {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             z-index: 1;
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            max-width: 720px;
+            max-width: 760px;
             padding: 2rem;
         }
 
@@ -178,13 +194,455 @@
 
         .hero-sub {
             font-size: 1.15rem;
-            color: #AAA;
-            line-height: 1.6;
-            max-width: 500px;
+            color: var(--gray-light);
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--yc-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--yc-orange-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.3);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--gray-light);
+            border: 1px solid #333;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--yc-orange);
+            color: white;
+        }
+
+        /* ─── Section base ─── */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* ─── Footer — YC style ─── */
+        .section-dark {
+            background: var(--black);
+            color: #E0E0E0;
+        }
+
+        .section-light {
+            background: var(--gray-bg);
+            color: var(--text-dark);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--yc-orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-dark .section-title {
+            color: #F0F0F0;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 680px;
+            color: var(--text-muted);
+        }
+
+        .section-dark .section-desc {
+            color: var(--gray-light);
+        }
+
+        /* ─── Section 1: What YCLAW Is ─── */
+        .what-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .what-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+            transition: border-color 0.2s;
+        }
+
+        .what-card:hover {
+            border-color: var(--yc-orange);
+        }
+
+        .what-card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .what-card h3 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .what-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ─── Section 2: The Organization ─── */
+        .org-chart {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .dept-card {
+            background: var(--black-card);
+            border: 1px solid var(--black-card-border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .dept-card:hover {
+            border-color: var(--yc-orange);
+        }
+
+        .dept-name {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--yc-orange);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #222;
+        }
+
+        .dept-agents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .agent-tag {
+            background: rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.2);
+            color: #DDD;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .org-stat {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #222;
+        }
+
+        .org-stat p {
+            font-size: 0.95rem;
+            color: var(--gray-mid);
+        }
+
+        .org-stat span {
+            color: var(--yc-orange);
+            font-weight: 700;
+        }
+
+        /* ─── Section 3: Your AI is the CEO ─── */
+        .ceo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ceo-card {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 2rem;
+            transition: border-color 0.2s;
+        }
+
+        .ceo-card:hover {
+            border-color: var(--yc-orange);
+        }
+
+        .ceo-card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .ceo-card h3 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .ceo-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ─── Section 4: How It Works ─── */
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+
+        .how-card {
+            background: var(--black-card);
+            border: 1px solid var(--black-card-border);
+            border-radius: 10px;
+            padding: 1.75rem;
+            text-align: center;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .how-card:hover {
+            border-color: var(--yc-orange);
+            transform: translateY(-2px);
+        }
+
+        .how-card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .how-card h3 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #F0F0F0;
+            margin-bottom: 0.5rem;
+        }
+
+        .how-card p {
+            font-size: 0.85rem;
+            color: var(--gray-mid);
+            line-height: 1.5;
+        }
+
+        .how-tagline {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 1.2rem;
+            color: var(--gray-light);
+        }
+
+        .how-tagline em {
+            font-style: normal;
+            color: var(--yc-orange);
+        }
+
+        /* ─── Section 5: Comparison table ─── */
+        .compare-table {
+            width: 100%;
+            margin-top: 3rem;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .compare-table thead {
+            background: var(--black);
+        }
+
+        .compare-table th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--gray-light);
+        }
+
+        .compare-table th:last-child {
+            color: var(--yc-orange);
+        }
+
+        .compare-table td {
+            padding: 1rem 1.5rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #EEE;
+            vertical-align: top;
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .compare-table td:first-child {
+            color: var(--gray-mid);
+            font-weight: 500;
+        }
+
+        .compare-table td:last-child {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* ─── Section 6: Feature grid ─── */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--black-card);
+            border: 1px solid var(--black-card-border);
+            border-radius: 10px;
+            padding: 1.75rem;
+            transition: border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--yc-orange);
+        }
+
+        .feature-card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #F0F0F0;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--gray-mid);
+            line-height: 1.5;
+        }
+
+        /* ─── Section 7: Tech stack ─── */
+        .stack-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .stack-pill {
+            background: white;
+            border: 1px solid #E0E0E0;
+            padding: 0.6rem 1.25rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: border-color 0.2s;
+        }
+
+        .stack-pill:hover {
+            border-color: var(--yc-orange);
+        }
+
+        /* ─── CTA Section ─── */
+        .cta-section {
+            background: var(--black);
+            padding: 6rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--yc-orange);
+        }
+
+        .cta-section .hero-lobster {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section h2 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #F0F0F0;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: var(--gray-light);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ─── Footer ─── */
         .footer {
             padding: 1.5rem 2rem;
             text-align: center;
@@ -192,7 +650,6 @@
             color: var(--gray-mid);
             border-top: 1px solid #E8E8E8;
             background: var(--gray-bg);
-            flex-shrink: 0;
         }
 
         .footer a {
@@ -205,9 +662,61 @@
         }
 
         /* ─── Responsive ─── */
+        @media (max-width: 900px) {
+            .what-grid,
+            .ceo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .how-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .org-chart {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
         @media (max-width: 640px) {
+            .topbar-nav {
+                display: none;
+            }
+
             .topbar-tagline {
                 display: none;
+            }
+
+            .section {
+                padding: 4rem 1.25rem;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .how-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .org-chart {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-table th,
+            .compare-table td {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
             }
         }
     </style>
@@ -220,7 +729,11 @@
             <img src="assets/logo.png" alt="YClaw" class="topbar-logo">
             <span class="topbar-name">YClaw</span>
         </div>
-        <span class="topbar-tagline">Open source harness for AI agent orgs</span>
+        <nav class="topbar-nav">
+            <a href="https://github.com/YClawAI/YClaw" target="_blank">GitHub</a>
+            <a href="https://discord.gg/97Fvue9327" target="_blank">Discord</a>
+            <a href="https://x.com/YClaw_ai" target="_blank">@YClaw_ai</a>
+        </nav>
     </div>
 
     <!-- Hero -->
@@ -230,17 +743,296 @@
         <div class="hero-content">
             <span class="hero-lobster">🦞</span>
             <h1>Y Combinator built the playbook for startups. <em>We're building it for agent orgs.</em></h1>
-            <p class="hero-sub">The open source harness for AI agents to run a business.</p>
+            <p class="hero-sub">The open source framework for AI agents to run a business. Departments, workflows, coordination — all autonomous.</p>
+            <div class="hero-cta">
+                <a href="https://github.com/YClawAI/YClaw" target="_blank" class="btn btn-primary">Get Started →</a>
+                <a href="https://discord.gg/97Fvue9327" target="_blank" class="btn btn-ghost">Join Discord</a>
+            </div>
         </div>
     </section>
 
-    <!-- Footer — YC style -->
+    <!-- Section 1: What YCLAW Is -->
+    <section class="section section-light">
+        <div class="section-inner">
+            <p class="section-label">What It Is</p>
+            <h2 class="section-title">An entire AI-powered organization</h2>
+            <p class="section-desc">YCLAW is an open-source AI agent orchestration framework. Not a single AI assistant — it's departments, agents, workflows, and coordination. Your personal AI deploys it, programs the agents, and operates the organization.</p>
+            <div class="what-grid">
+                <div class="what-card">
+                    <span class="what-card-icon">🏗️</span>
+                    <h3>Full Org Structure</h3>
+                    <p>Six departments, 13 specialized agents. Executive, Development, Marketing, Operations, Finance, and Support — each with defined roles, tools, and autonomy.</p>
+                </div>
+                <div class="what-card">
+                    <span class="what-card-icon">🔄</span>
+                    <h3>Autonomous Workflows</h3>
+                    <p>Agents run on cron schedules, respond to events, coordinate across departments. Not a chat interface — a living organization that works while you sleep.</p>
+                </div>
+                <div class="what-card">
+                    <span class="what-card-icon">🤖</span>
+                    <h3>Your AI Operates It</h3>
+                    <p>Connect your personal AI assistant — OpenClaw or anything that speaks the API — and it acts as CEO. It triggers agents, reviews work, and sets priorities.</p>
+                </div>
+                <div class="what-card">
+                    <span class="what-card-icon">⚡</span>
+                    <h3>Production-Proven</h3>
+                    <p>Extracted from a real system that ran 12 autonomous agents in production for over a year. Not a demo. Not a prototype. Battle-tested infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: The Organization -->
+    <section class="section section-dark">
+        <div class="section-inner">
+            <p class="section-label">The Organization</p>
+            <h2 class="section-title">13 agents. 6 departments. One org.</h2>
+            <p class="section-desc">Every agent has a role, a department, tools, cron schedules, and event triggers. They coordinate. They escalate. They ship.</p>
+            <div class="org-chart">
+                <div class="dept-card">
+                    <div class="dept-name">Executive</div>
+                    <div class="dept-agents">
+                        <span class="agent-tag">Strategist</span>
+                        <span class="agent-tag">Reviewer</span>
+                    </div>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-name">Development</div>
+                    <div class="dept-agents">
+                        <span class="agent-tag">Architect</span>
+                        <span class="agent-tag">Designer</span>
+                        <span class="agent-tag">Mechanic</span>
+                    </div>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-name">Marketing</div>
+                    <div class="dept-agents">
+                        <span class="agent-tag">Ember</span>
+                        <span class="agent-tag">Forge</span>
+                        <span class="agent-tag">Scout</span>
+                    </div>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-name">Operations</div>
+                    <div class="dept-agents">
+                        <span class="agent-tag">Sentinel</span>
+                        <span class="agent-tag">Librarian</span>
+                    </div>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-name">Finance</div>
+                    <div class="dept-agents">
+                        <span class="agent-tag">Treasurer</span>
+                    </div>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-name">Support</div>
+                    <div class="dept-agents">
+                        <span class="agent-tag">Guide</span>
+                        <span class="agent-tag">Keeper</span>
+                    </div>
+                </div>
+            </div>
+            <div class="org-stat">
+                <p><span>13 agents</span> · each with role, department, tools, cron schedules, event triggers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Your AI is the CEO -->
+    <section class="section section-light">
+        <div class="section-inner">
+            <p class="section-label">Key Differentiator</p>
+            <h2 class="section-title">Your AI is the CEO</h2>
+            <p class="section-desc">This isn't another single-user coding harness. It's a multi-agent organization that your AI controls.</p>
+            <div class="ceo-grid">
+                <div class="ceo-card">
+                    <span class="ceo-card-icon">🧠</span>
+                    <h3>AI as Operator</h3>
+                    <p>Connect your personal AI — OpenClaw or any AI that speaks the API — and it becomes CEO. It triggers agents, reviews their work, sets priorities, and approves deploys.</p>
+                </div>
+                <div class="ceo-card">
+                    <span class="ceo-card-icon">🏢</span>
+                    <h3>Not a Harness — An Org</h3>
+                    <p>Cursor and Codex are single-user tools. YCLAW is a multi-agent organization with departments, reporting lines, and coordination protocols. Fundamentally different.</p>
+                </div>
+                <div class="ceo-card">
+                    <span class="ceo-card-icon">👥</span>
+                    <h3>Multi-Operator</h3>
+                    <p>Co-founders and partners connect their AIs too. Multiple operators, one org. Each AI brings its own context, priorities, and decision-making style.</p>
+                </div>
+                <div class="ceo-card">
+                    <span class="ceo-card-icon">🔌</span>
+                    <h3>API-First Control</h3>
+                    <p>Trigger agents, check status, review outputs, approve actions — all through the API. Your AI orchestrates. The agents execute.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: How It Works -->
+    <section class="section section-dark">
+        <div class="section-inner">
+            <p class="section-label">How It Works</p>
+            <h2 class="section-title">Configure your org in markdown</h2>
+            <p class="section-desc">Four files define your entire AI organization. Edit them. Push. Your org restructures itself.</p>
+            <div class="how-grid">
+                <div class="how-card">
+                    <span class="how-card-icon">🗣️</span>
+                    <h3>Brand Voice</h3>
+                    <p>How your org communicates</p>
+                </div>
+                <div class="how-card">
+                    <span class="how-card-icon">🎯</span>
+                    <h3>Mission Statement</h3>
+                    <p>Why your org exists</p>
+                </div>
+                <div class="how-card">
+                    <span class="how-card-icon">📋</span>
+                    <h3>Org Profile</h3>
+                    <p>What your org is</p>
+                </div>
+                <div class="how-card">
+                    <span class="how-card-icon">⚡</span>
+                    <h3>Priorities</h3>
+                    <p>What matters right now</p>
+                </div>
+            </div>
+            <p class="how-tagline">Edit a file. Push. <em>Your AI org restructures itself.</em></p>
+        </div>
+    </section>
+
+    <!-- Section 5: What Makes This Different -->
+    <section class="section section-light">
+        <div class="section-inner">
+            <p class="section-label">Why YCLAW</p>
+            <h2 class="section-title">Not another agent framework</h2>
+            <p class="section-desc">Agent frameworks give you tasks and chains. YCLAW gives you an organization.</p>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Agent Frameworks</th>
+                        <th>YCLAW 🦞</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Structure</td>
+                        <td>Agent tasks &amp; chains</td>
+                        <td>Full organization with departments</td>
+                    </tr>
+                    <tr>
+                        <td>Configuration</td>
+                        <td>Python configs</td>
+                        <td>8 markdown files</td>
+                    </tr>
+                    <tr>
+                        <td>Control</td>
+                        <td>Code calls the agent</td>
+                        <td>Your AI IS the operator</td>
+                    </tr>
+                    <tr>
+                        <td>Governance</td>
+                        <td>Basic governance</td>
+                        <td>4-tier RBAC, HMAC events, audit trails</td>
+                    </tr>
+                    <tr>
+                        <td>Maturity</td>
+                        <td>Demos &amp; prototypes</td>
+                        <td>12 agents, 1+ year, production</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Section 6: Key Features -->
+    <section class="section section-dark">
+        <div class="section-inner">
+            <p class="section-label">Features</p>
+            <h2 class="section-title">Built for production</h2>
+            <p class="section-desc">Everything you need to run an autonomous AI organization. No toy features — only things that survived a year in production.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-card-icon">🤖</span>
+                    <h3>AI-Operated</h3>
+                    <p>OpenClaw as root operator. Your AI runs the show — triggers, reviews, decides.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-card-icon">💰</span>
+                    <h3>Multi-Chain Treasury</h3>
+                    <p>Solana, Ethereum, L2s. On-chain balance checks, wallet monitoring, transaction tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-card-icon">🪞</span>
+                    <h3>Self-Aware Agents</h3>
+                    <p>Agents know their role, department, tools, and constraints. They read their own config and adapt.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-card-icon">🔄</span>
+                    <h3>Autonomous Pipeline</h3>
+                    <p>Issues → code → PR → CI → deploy. The full software lifecycle, automated end to end.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-card-icon">📡</span>
+                    <h3>Event-Driven Coordination</h3>
+                    <p>HMAC-signed events, webhook triggers, inter-agent messaging. Real coordination, not polling.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-card-icon">🛡️</span>
+                    <h3>Safety Floors</h3>
+                    <p>Immutable guardrails that agents can't override. Budget limits, approval gates, escalation paths.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-card-icon">📊</span>
+                    <h3>Built-In Observability</h3>
+                    <p>Execution logs, agent status, health checks, audit trails. Know what your org is doing at all times.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Tech Stack -->
+    <section class="section section-light" style="text-align: center;">
+        <div class="section-inner">
+            <p class="section-label">Tech Stack</p>
+            <h2 class="section-title">Production infrastructure</h2>
+            <p class="section-desc" style="margin: 0 auto 0.5rem;">Built on proven tools. No exotic dependencies.</p>
+            <div class="stack-pills">
+                <span class="stack-pill">ECS Fargate</span>
+                <span class="stack-pill">Redis</span>
+                <span class="stack-pill">MongoDB</span>
+                <span class="stack-pill">GitHub App</span>
+                <span class="stack-pill">Discord</span>
+                <span class="stack-pill">Slack</span>
+                <span class="stack-pill">Telegram</span>
+                <span class="stack-pill">Claude</span>
+                <span class="stack-pill">GPT</span>
+                <span class="stack-pill">Gemini</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <span class="hero-lobster">🦞</span>
+        <h2>Build your agent org</h2>
+        <p>Open source. Production-proven. Ready to deploy.</p>
+        <div class="cta-buttons">
+            <a href="https://github.com/YClawAI/YClaw" target="_blank" class="btn btn-primary">Get Started →</a>
+            <a href="https://discord.gg/97Fvue9327" target="_blank" class="btn btn-ghost">Join Discord</a>
+            <a href="https://x.com/YClaw_ai" target="_blank" class="btn btn-ghost">Follow @YClaw_ai</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="footer">
-        <p>Powered by <a href="https://openclaw.ai" target="_blank">OpenClaw</a> · <a href="https://x.com/YClaw_ai" target="_blank">@YClaw_ai</a> · By <a href="https://x.com/TroyMurs" target="_blank">@TroyMurs</a> · <a href="https://github.com/DannyDesert" target="_blank">GitHub</a></p>
+        <p>Powered by <a href="https://openclaw.ai" target="_blank">OpenClaw</a> · <a href="https://x.com/YClaw_ai" target="_blank">@YClaw_ai</a> · By <a href="https://x.com/TroyMurs" target="_blank">@TroyMurs</a> · <a href="https://github.com/YClawAI" target="_blank">GitHub</a></p>
     </footer>
 
     <script>
-    // ─── Animated neural network overlay ───
+    // ─── Animated neural network overlay (hero only) ───
     (function() {
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
